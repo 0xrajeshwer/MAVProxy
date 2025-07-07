@@ -132,7 +132,7 @@ class CamTrackModule(mp_module.MPModule):
     def status(self):
         """Return information about the camera tracking state"""
         return [
-            str(self._last_gimbal_manager_information),
+            # str(self._last_gimbal_manager_information),
             str(self._last_gimbal_manager_status),
             str(self._last_gimbal_device_information),
             str(self._last_gimbal_device_attitude_status),
@@ -155,9 +155,9 @@ class CamTrackModule(mp_module.MPModule):
         elif mtype == "GIMBAL_MANAGER_STATUS":
             self.handle_gimbal_manager_status(msg)
 
-        # not working - limited implementation in AP_Mount
-        elif mtype == "GIMBAL_DEVICE_INFORMATION":
-            self.handle_gimbal_device_information(msg)
+        # # not working - limited implementation in AP_Mount
+        # elif mtype == "GIMBAL_DEVICE_INFORMATION":
+        #     self.handle_gimbal_device_information(msg)
 
         # broadcast
         elif mtype == "GIMBAL_DEVICE_ATTITUDE_STATUS":
@@ -274,8 +274,8 @@ class CamTrackModule(mp_module.MPModule):
             print("MAV_TYPE_CAMERA")
             # handle mavlink camera component
 
-    def handle_gimbal_manager_information(self, msg):
-        self._last_gimbal_manager_information = msg
+    # def handle_gimbal_manager_information(self, msg):
+    #     self._last_gimbal_manager_information = msg
 
     def handle_gimbal_manager_status(self, msg):
         self._last_gimbal_manager_status = msg

@@ -139,7 +139,8 @@ class CameraTrackingTargetData(Enum):
     https://mavlink.io/en/messages/common.html#CAMERA_TRACKING_TARGET_DATA
     """
 
-    NONE = mavutil.mavlink.CAMERA_TRACKING_TARGET_DATA_NONE
+    # NONE = mavutil.mavlink.CAMERA_TRACKING_TARGET_DATA_NONE
+    NONE = 0
     EMBEDDED = mavutil.mavlink.CAMERA_TRACKING_TARGET_DATA_EMBEDDED
     RENDERED = mavutil.mavlink.CAMERA_TRACKING_TARGET_DATA_RENDERED
     IN_STATUS = mavutil.mavlink.CAMERA_TRACKING_TARGET_DATA_IN_STATUS
@@ -578,7 +579,7 @@ class OnboardController:
             if (time.time() - fps_print_last_time) > fps_print_period:
                 fps_print_last_time = time.time()
                 fps = frame_count / (time.time() - fps_start_time)
-                print(f"fps: {fps:.1f}, count: {frame_count}, shape: {frame.shape}")
+                # print(f"fps: {fps:.1f}, count: {frame_count}, shape: {frame.shape}")
 
             # Rate limit
             elapsed_time = time.time() - loop_start_time
@@ -770,7 +771,7 @@ class CameraTrackController:
     def __init__(self, connection):
         self._connection = connection
         self._sysid = self._connection.source_system  # system id matches vehicle
-        self._cmpid = 1  # component id matches autopilot
+        self._cmpid = 191  # component id matches autopilot
 
         print(
             f"Camera Track Controller: "
@@ -907,6 +908,7 @@ class CameraTrackController:
             self._gimbal_device_id,  # gimbal_device_id
         )
         print("Sent camera information")
+        print(self._gimbal_device_id)
 
     def _send_camera_tracking_image_status(self):
         with self._lock:
